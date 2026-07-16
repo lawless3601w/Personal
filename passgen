@@ -1,0 +1,26 @@
+import random
+import string
+import sys
+
+
+def get_length():
+    while True:
+        try:
+            value = input("How long do you want the password? ")
+        except EOFError:
+            sys.exit("No input provided.")
+
+        try:
+            length = int(value.strip())
+            if length <= 0:
+                raise ValueError
+            return length
+        except ValueError:
+            print("Please enter a valid positive integer.")
+
+
+if __name__ == "__main__":
+    length = get_length()
+    pool = string.ascii_letters + string.digits + string.punctuation
+    password = "".join(random.choice(pool) for _ in range(length))
+    print(password)
